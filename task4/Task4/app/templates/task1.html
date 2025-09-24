@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <div class="margin_up_low">
+        <label for='task1'>Number:</label><input id="task1" placeholder="your number" type="number" name="task1">
+    </div>
+    <button class="buttons-main btn btn-outline-warning" id="task1Calculate">Calculate</button>
+    <h3 id="cube" class="margin_up_high">Cube: Nothing</h3>
+    <h3 id="square" class="margin_up_high">Square: Nothing</h3>
+    <h3 id="five" class="margin_up_high">Division: Nothing</h3>
+    <script src="/static/scripts/script{{ n }}.js"></script>
+
+{% endblock content %}

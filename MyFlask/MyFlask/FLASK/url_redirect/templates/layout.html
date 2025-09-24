@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}{{ title }}{% endblock title %}</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+    {% block content %}
+    {% for categ, msg in get_flashed_messages(True) %}
+    <h6 class="flash {{categ}}">{{ msg }}</h6>
+    {% endfor %}
+    {% endblock content %}
+</body>
+</html>

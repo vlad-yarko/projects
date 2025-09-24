@@ -1,0 +1,11 @@
+.slides img {
+    width: 50%
+}
+
+.hide {
+    display: none
+}
+
+.display {
+    display: block
+}

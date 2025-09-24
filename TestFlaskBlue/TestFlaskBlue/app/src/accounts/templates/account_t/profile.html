@@ -1,0 +1,8 @@
+{% extends 'account_t/layout.html' %}
+{% block title %}Log in{% endblock title %}
+{% block content %}
+{{ super() }}
+<img src="{{ url_for('accounts.static', filename='images/' + image) }}">
+<h1>{{ username }}</h1>
+<a href="/account/profile/update_image"><button>Update profile photo</button></a>
+{% endblock content %}

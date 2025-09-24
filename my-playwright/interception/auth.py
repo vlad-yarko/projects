@@ -1,0 +1,75 @@
+import asyncio
+
+from aiohttp import ClientSession
+import json
+
+from logger import logger
+
+
+# # client id: 7f155oonpni2vpburfmsa2a4m4
+
+# # refresh token: eyJhbGciOiJYQzIwUEtXIiwiZW5jIjoiWEMyMFAiLCJpdiI6IlQxUmExY3FuRFpnSXRPQ2tUNUlZbjFwd2tnNGVYMVIwIiwidGFnIjoiWU5kMXdUd01JVEE4S3g4NFhNbGZ5USIsIngtZWt2IjoiQVFJREFIaGhjT1d4N1Zjc3NNeEplV0s1Rm9mX3FEa2p3Q19UYlhxcmpUUmNWZ2xxeUFFYUt0T19XOWctNGlaM2RYNVhaYVRlQUFBQWZqQjhCZ2txaGtpRzl3MEJCd2FnYnpCdEFnRUFNR2dHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNTm5nRkNtaldablBhaXhaSEFnRVFnRHZacDhjb3NOSFFKay1yQVRBbTdPcV9hd2tZdzNxcVpHZTQyS3p0aDkwNWplc2hTcGI0NFNoWXU0WnUxbng0cHp6ckpKZ2hmS091MmdkWlRnIiwieC1zcmMiOiJjaWFtIn0.8CcPgrRauV05K5WdRLq0nHoiE4pNrHlUTjTwX3nioJo.DqRXysHCvkL4giTpuUQOYSaFoDW04tYd.0tyVSl3dFa06spYSPVx_AYvjXUjEZs2OolHuM3yL3i2gneaWzy0fz8yaCIbNg1qejm_etcaJ0QNykRf6nmjXIrITRYjVUlyM3pHiSTv0B9L9qXDB5bc2XguhlwXeBD0mWFPh2isdBH6kpMIXw3cBqVwdZTWNTIOrV5nCs_-b-AIl3SOGX4cmijlfwIHaHa0ZjguBfkLRLUG3TeLH65QEcWki0f71u5HqdX6QYBA6wQW_ZCF0Uqt6vzbqQpLTfSuBuaxtd6ja1k9LiY-r5HSdHSAm__JeI_8ObMuEBTFFtHX2mBQUf1F3Yzd8Z3ez8twe0exEmgnbvxmpSBvAO_pRKz76LXuO-kObd_zH9_gj9wiE7NkF_7fliv4CFobOo2_qr4yq_cYYSVFe6tH0Lr2XSmVn8BhlmLRGd3koE8YGGR2E8-37t4uBukxIyQU-idw2PRfWbCq2Dm6XTb5trHR0L1P_qDsJEZcpQ2xXKAkgIxOGs3jpuxqNWNDEpGUFtOzdR2yNpXX447ul1pB5IpQNz_LbRtkHBKMQ_wrQ-ARCR2MIoZ1gz8xPhDAfhduRxFdQA9Kwj9Er15lyHXRWPpSv7uoGy3vNYviduAghFFK05nDJBXH84kKE7YdeWiRoFnDtdHlz9j7bBvE59r1VjRVyawCAnexdeN4MATT49r1ZP1W2ugtGIm_ctPtsEAJIZYF94VNXdM7TkGusrMBWTt5iLXZXgZ1eBKeHPBOVtyx0mDFVzF2O9AH_7qTEdpMf6eVINgOG_vxPwPjYJTkPz05XzRH9Xonsc18ynMHtJ86a0IEG_vOFHzawJJweRfhfsf0pAfhD8FXwXyk9JLwZpcPUQEHUpjie3-aqy6h3PxdDa0mle0wjhDVpnfxToWyZmbfeclg2PqWBQqFmPEGOdSnwqsNfsgd79Nf7mscm4Hu8o4cJWl0z-UWdjI0nd35cmv4BAgfoUT0gpx-4ppq3crTqY8y2QYZvGoVKy0TAXaos6f5V2kngDFc_gB-A4NdbwVb78C09MWjBsnJ1D99drgM0NSW2g93c5dv6fF_itXexJGwi0AZ045t565jP3G1b8iEtiNoPAsWGSMDTZJAPP1W9TKP_pj7TXZ-8_iEO1LKkWFGIpJ63GXARO6WTpQE2P4GhVN97svHXlxeyNbvx9jhRRSLxmdrRWcqIuDKuiIBeWWJ5JfjXTtWjKYPCypsj9qGP9JYDvECJ5EMoGRS0v8OzL2mbswglNjhjKFykUwTObUuT-ynDiMwvVKlzflO2NL8z65DHLurur1nDhGljdSHJpSWvJkG7NNDsXVA9oi51i8JVmLcyuMwuDjHFRwS444oJ4KBtFQYdBGm-KtQHCN6UEBATc1J_sraBfqd_VQ2-iv0uMGX3RArSca14EDTp4RBMP1uG7B6eZMRR6x9niwWUyXffbToYeYzfhjZKRnkalSljCIAjSbEZhxJl-GpeVdYFxuN3Vmr-atfQRxlfmCOZnnIt3_uC-XMjpyDrA-YaX8-mW32biTqES_zGicYcZ4ItrRAGbQ7gc4BVlHdkfvGOYM5CwkYiN_j0y8TWdrFrFn1ldYkLr83IFoSz-g3uOc_sLbdQns2dak2LUze5CofPs3Mxq-DQdLUZC3b7wqJTP_dlVVLrUDJ29YCzgjfMqNYVnq1tbZRNF5M-O-7tVozilaE4QlCGAYbzKIcP_Km5M4K-ipL38P2hsAF43-IHIYWtGpWRuHCKu1V6o0Ud2ov3x20mscyMcSGCst-mnJmH7JfuRd2Raz-QGv0eXgvHGURgbIxy1RVFUPKv_UYGuOAzanMacPXittoST43MMRgxy_Jh7HvG5qME3xdBQm49jmqoHQAISgRoGDvtQwrOgykqf1qM4UMk3wyBk00xtfuDZO863danN0PLODPzW5XunqA26U-OSQW0IGV2dkLP64i__QlwQ9ZPa7gWCjpuzc6LLOeFIzCd2SFbMnVlo2d4utueFmXUev0dfYRhrBOWLCbDVkFJLSd2Piyl_cj5JcwLqyGwQ-im-l9_kthBMFOi1H-VoYCuTb8wlMx3oSuYOOrk8sbcLNlEtHWBcmh_ApKfeDtQZFkFd0Ynfjl9Z-CAEG78iMdkcB3Jt3iwERf5liQXR6ujsr-QI09J-v0pPXk9l7orwoK6kOHZ2fhBLrX-2Bx7cO5w1NCPKn8ljL1Y3oRkup3ijToYCY-ve95zgQ9Bnye9mnuc3Sy6HVsAGrogUj92NPPUESFnmC1MZKXktFtobsk7DHs5ay8TfYTaPsgx2hKMD-_FfDX7sDLl6BZZwqc-A9DXxKcYwk_bi-2iipQ3xijIQo0ZGmjZxgPQ3K7F48fdY7as44ag33WPMXSoI4_QoxchLPgS5xHk2JITCa2du75BeAc-_GmnBYU1xBrybfazmJtt-opXyh_ja_j7dNOyj3I6atn05lKfbdPkrBKV5Pe4_fRmruQ1drnFIkmOnk-UyQ_RlQaNFEfiXqteghSxd27F_jT2LDLEfTzdCKSGa2L_WlzM6wbVW1Lq7BZ1TLnN_4sXHsXEMZiiAlPeI4Bf3ZVFtycLxb5DlXKofxWdpiktriTEmMqVSEt5MgVkoOgi7B77Id3v4Sn8CrQQ90u0curvARCvqg.u86uK62aLvNBnJh_tBb1yw
+
+
+# async def main():
+#     async with ClientSession() as session:
+#         async with session.get("https://www.olx.ua/api/partner/adverts", headers={
+#             "Authorization": "Bearer eyJraWQiOiI3TzI5clpiaDVHXC9SR3NTZ2g2ZzZRN1QrMVJZdTdsWFwvXC9qd3dyWnozVjNzPSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyNjk0MTZkOC1lNjIyLTRhNWMtOWJhMS00NDA4ODgzMDBjYTUiLCJpc3MiOiJodHRwczpcL1wvY29nbml0by1pZHAuZXUtd2VzdC0xLmFtYXpvbmF3cy5jb21cL2V1LXdlc3QtMV9WMkFKVVgwWEUiLCJjbGllbnRfaWQiOiI3ZjE1NW9vbnBuaTJ2cGJ1cmZtc2EyYTRtNCIsIm9yaWdpbl9qdGkiOiI0M2RkYWU1Mi0wZTE2LTQzZjYtODgyNS1jM2U5MTk4ZTE5MTMiLCJldmVudF9pZCI6IjE3NDJkNmU0LTM1MjItNGZkMC04MDEwLTljMWY1N2QxMzZlMiIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiYXdzLmNvZ25pdG8uc2lnbmluLnVzZXIuYWRtaW4iLCJhdXRoX3RpbWUiOjE3NTUyNTM2NDYsImV4cCI6MTc1NTI1NjM1NSwiaWF0IjoxNzU1MjU1NDU1LCJqdGkiOiJjODI0MDQzYy1kZGVhLTQ4YTQtYTU4Zi1mNjRkOTgzMjk1NTIiLCJ1c2VybmFtZSI6ImQ0MmQ4OTcwLWM4ZDctNDQzZi05MzQ1LWQ3YmYwZGEzYWIxYiJ9.e0b4uq5M8QvnOIHFZ-Z7mpxdtRx_TCSuLydieQ2_fR60hj5ktgQlQyi9riAw_lf38syENnpiA_l1jFI6faUfu7zYNS0NPknIO_p2r6lsGEiH9tUmshX3rEWMCeYmhouZ7BWBWRh5RnKwjbARf4gIf501RtjqiTh-c1E3UhZVvXoHKG0d2qeY3D0mY5DgbgkPmHp0GI2wom430yIepWAz4kAw0_VpjK9veFMavBAEo3qVZti91jEsVB5-z-rwG4LsFJ3bNCUOOqv3gNuVKK35WjoKR-R4JjFQHtmAtWEabkpAn33dTaWGuDObQ9iNh1sTUlbzfQsHZr79EFW5EI2Icw",
+#             "Version": "2.0",
+#             "Accept": "application/json"
+#         }) as response:
+#             print(response.status)
+#             print(await response.text())
+
+
+# asyncio.run(main())
+
+
+# async def auth():
+#     async with ClientSession() as session:
+#         async with session.post("https://login.olx.ua/oauth2/token",
+#             json={
+#                 "client_id": "7f155oonpni2vpburfmsa2a4m4",
+#                 "redirect_uri": "https://m.olx.ua/uk/callback/",
+#                 "st": "eyJzbCI6IjE5MjUzNDFlMzUyeDc1MThmYmExIiwicyI6IjE5OGFkNDRiZmY5eDYxZmRjNDAifQ==",
+#                 "cc": "eyJjYyI6MCwiZ3JvdXBzIjoiIn0=",
+#                 "grant_type": "refresh_token",
+#                 "refresh_token": "eyJhbGciOiJYQzIwUEtXIiwiZW5jIjoiWEMyMFAiLCJpdiI6IlQxUmExY3FuRFpnSXRPQ2tUNUlZbjFwd2tnNGVYMVIwIiwidGFnIjoiWU5kMXdUd01JVEE4S3g4NFhNbGZ5USIsIngtZWt2IjoiQVFJREFIaGhjT1d4N1Zjc3NNeEplV0s1Rm9mX3FEa2p3Q19UYlhxcmpUUmNWZ2xxeUFFYUt0T19XOWctNGlaM2RYNVhaYVRlQUFBQWZqQjhCZ2txaGtpRzl3MEJCd2FnYnpCdEFnRUFNR2dHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNTm5nRkNtaldablBhaXhaSEFnRVFnRHZacDhjb3NOSFFKay1yQVRBbTdPcV9hd2tZdzNxcVpHZTQyS3p0aDkwNWplc2hTcGI0NFNoWXU0WnUxbng0cHp6ckpKZ2hmS091MmdkWlRnIiwieC1zcmMiOiJjaWFtIn0.8CcPgrRauV05K5WdRLq0nHoiE4pNrHlUTjTwX3nioJo.DqRXysHCvkL4giTpuUQOYSaFoDW04tYd.0tyVSl3dFa06spYSPVx_AYvjXUjEZs2OolHuM3yL3i2gneaWzy0fz8yaCIbNg1qejm_etcaJ0QNykRf6nmjXIrITRYjVUlyM3pHiSTv0B9L9qXDB5bc2XguhlwXeBD0mWFPh2isdBH6kpMIXw3cBqVwdZTWNTIOrV5nCs_-b-AIl3SOGX4cmijlfwIHaHa0ZjguBfkLRLUG3TeLH65QEcWki0f71u5HqdX6QYBA6wQW_ZCF0Uqt6vzbqQpLTfSuBuaxtd6ja1k9LiY-r5HSdHSAm__JeI_8ObMuEBTFFtHX2mBQUf1F3Yzd8Z3ez8twe0exEmgnbvxmpSBvAO_pRKz76LXuO-kObd_zH9_gj9wiE7NkF_7fliv4CFobOo2_qr4yq_cYYSVFe6tH0Lr2XSmVn8BhlmLRGd3koE8YGGR2E8-37t4uBukxIyQU-idw2PRfWbCq2Dm6XTb5trHR0L1P_qDsJEZcpQ2xXKAkgIxOGs3jpuxqNWNDEpGUFtOzdR2yNpXX447ul1pB5IpQNz_LbRtkHBKMQ_wrQ-ARCR2MIoZ1gz8xPhDAfhduRxFdQA9Kwj9Er15lyHXRWPpSv7uoGy3vNYviduAghFFK05nDJBXH84kKE7YdeWiRoFnDtdHlz9j7bBvE59r1VjRVyawCAnexdeN4MATT49r1ZP1W2ugtGIm_ctPtsEAJIZYF94VNXdM7TkGusrMBWTt5iLXZXgZ1eBKeHPBOVtyx0mDFVzF2O9AH_7qTEdpMf6eVINgOG_vxPwPjYJTkPz05XzRH9Xonsc18ynMHtJ86a0IEG_vOFHzawJJweRfhfsf0pAfhD8FXwXyk9JLwZpcPUQEHUpjie3-aqy6h3PxdDa0mle0wjhDVpnfxToWyZmbfeclg2PqWBQqFmPEGOdSnwqsNfsgd79Nf7mscm4Hu8o4cJWl0z-UWdjI0nd35cmv4BAgfoUT0gpx-4ppq3crTqY8y2QYZvGoVKy0TAXaos6f5V2kngDFc_gB-A4NdbwVb78C09MWjBsnJ1D99drgM0NSW2g93c5dv6fF_itXexJGwi0AZ045t565jP3G1b8iEtiNoPAsWGSMDTZJAPP1W9TKP_pj7TXZ-8_iEO1LKkWFGIpJ63GXARO6WTpQE2P4GhVN97svHXlxeyNbvx9jhRRSLxmdrRWcqIuDKuiIBeWWJ5JfjXTtWjKYPCypsj9qGP9JYDvECJ5EMoGRS0v8OzL2mbswglNjhjKFykUwTObUuT-ynDiMwvVKlzflO2NL8z65DHLurur1nDhGljdSHJpSWvJkG7NNDsXVA9oi51i8JVmLcyuMwuDjHFRwS444oJ4KBtFQYdBGm-KtQHCN6UEBATc1J_sraBfqd_VQ2-iv0uMGX3RArSca14EDTp4RBMP1uG7B6eZMRR6x9niwWUyXffbToYeYzfhjZKRnkalSljCIAjSbEZhxJl-GpeVdYFxuN3Vmr-atfQRxlfmCOZnnIt3_uC-XMjpyDrA-YaX8-mW32biTqES_zGicYcZ4ItrRAGbQ7gc4BVlHdkfvGOYM5CwkYiN_j0y8TWdrFrFn1ldYkLr83IFoSz-g3uOc_sLbdQns2dak2LUze5CofPs3Mxq-DQdLUZC3b7wqJTP_dlVVLrUDJ29YCzgjfMqNYVnq1tbZRNF5M-O-7tVozilaE4QlCGAYbzKIcP_Km5M4K-ipL38P2hsAF43-IHIYWtGpWRuHCKu1V6o0Ud2ov3x20mscyMcSGCst-mnJmH7JfuRd2Raz-QGv0eXgvHGURgbIxy1RVFUPKv_UYGuOAzanMacPXittoST43MMRgxy_Jh7HvG5qME3xdBQm49jmqoHQAISgRoGDvtQwrOgykqf1qM4UMk3wyBk00xtfuDZO863danN0PLODPzW5XunqA26U-OSQW0IGV2dkLP64i__QlwQ9ZPa7gWCjpuzc6LLOeFIzCd2SFbMnVlo2d4utueFmXUev0dfYRhrBOWLCbDVkFJLSd2Piyl_cj5JcwLqyGwQ-im-l9_kthBMFOi1H-VoYCuTb8wlMx3oSuYOOrk8sbcLNlEtHWBcmh_ApKfeDtQZFkFd0Ynfjl9Z-CAEG78iMdkcB3Jt3iwERf5liQXR6ujsr-QI09J-v0pPXk9l7orwoK6kOHZ2fhBLrX-2Bx7cO5w1NCPKn8ljL1Y3oRkup3ijToYCY-ve95zgQ9Bnye9mnuc3Sy6HVsAGrogUj92NPPUESFnmC1MZKXktFtobsk7DHs5ay8TfYTaPsgx2hKMD-_FfDX7sDLl6BZZwqc-A9DXxKcYwk_bi-2iipQ3xijIQo0ZGmjZxgPQ3K7F48fdY7as44ag33WPMXSoI4_QoxchLPgS5xHk2JITCa2du75BeAc-_GmnBYU1xBrybfazmJtt-opXyh_ja_j7dNOyj3I6atn05lKfbdPkrBKV5Pe4_fRmruQ1drnFIkmOnk-UyQ_RlQaNFEfiXqteghSxd27F_jT2LDLEfTzdCKSGa2L_WlzM6wbVW1Lq7BZ1TLnN_4sXHsXEMZiiAlPeI4Bf3ZVFtycLxb5DlXKofxWdpiktriTEmMqVSEt5MgVkoOgi7B77Id3v4Sn8CrQQ90u0curvARCvqg.u86uK62aLvNBnJh_tBb1yw"
+#             }
+#         ) as response:
+#             print(response.status)
+#             print(await response.json())
+
+
+# asyncio.run(auth())
+
+
+# https://api.olx.pl/v1
+# https://m.olx.ua/api/v1/
+# https://www.olx.ua/api/v1/offers
+# https://api.olxgroup.com/offers/v1
+# https://api.olxgroup.com/adverts/v1
+
+
+url = """
+https://www.olx.ua/api/v1/offers
+"""
+
+async def auth():
+    async with ClientSession() as session:
+        async with session.get(url, # limit=5 # page
+        ) as response:
+            print(response.status)
+            # text = await response.text()
+            # logger.info(text)
+            data = await response.json()
+            with open("data.json", "w", encoding="utf-8") as file:
+                json.dump(data, file, ensure_ascii=False, indent=4)
+
+
+asyncio.run(auth())
+
+
+
+# https://ua.production.delivery.olx.tools/payment/user/2090499555/transaction/?page=0&pageSize=0&statusShort=waiting&context=seller&lang=uk-UA
+# https://m.olx.ua/api/v1/offers

@@ -1,0 +1,11 @@
+.error {
+    color: red;
+}
+
+.active {
+    visibility: visible;
+}
+
+.inactive {
+    visibility: hidden;
+}

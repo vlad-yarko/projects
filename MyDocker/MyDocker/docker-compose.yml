@@ -1,0 +1,14 @@
+version: '3.9'
+
+services:
+  first_service:
+    build:
+      context: ./app
+      dockerfile: hello_world1.Dockerfile
+    container_name: first_container
+
+  second_service:
+    build:
+      context: ./app
+      dockerfile: hello_world2.Dockerfile
+    container_name: second_container

@@ -1,0 +1,17 @@
+In lines of ink, the serpent slides,
+A language born where logic hides.
+With graceful curves, it weaves its way,
+Through loops and lists, it finds its sway.
+
+A whisper soft, a quiet hum,
+It speaks in code, where thoughts are from.
+Indentation’s touch, a gentle guide,
+In Python’s world, there’s nowhere to hide.
+
+No semicolons, no braces tight,
+Just clarity in every byte.
+From string to list, from tuple to dict,
+Each command a spell, each function slick.
+
+A library vast, an ocean wide,
+Where modul

@@ -1,0 +1,10 @@
+version: '3.9'
+
+services:
+  task4_app:
+    container_name: task4_app_vlad
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"

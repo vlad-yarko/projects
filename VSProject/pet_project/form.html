@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="eng">
+    <head>
+        <title>YEEEEEEP</title>
+    </head>
+    <body>
+        <form action='/login' method="POST">
+            <div>
+                <label for='first_name'>First name:</label><input id="first_name" placeholder="your first_name" type="text" required name="first_name">
+            </div>
+            <div>
+                <label for='last_name'>Last name:</label><input id="last_name" placeholder="your last_name" type="text" required name="last_name">
+            </div>
+            <div>
+                <label for='pass'>Password:</label><input id="pass" placeholder="your password" type="password" required maxlength="15" name="password">
+            </div>
+            <div>
+                <label for='email'>Email:</label><input id="email" placeholder="your email" type="email" required name="email">
+            </div>
+            <div>
+                <label for="phone_number">Phone number:</label><input id="phone_number" placeholder="your phone number" type="tel", required name="phone_number">
+            </div>
+            <div>
+                <label for="number">Your fave number:</label><input id="number" placeholder="your number" type="number", required name="fave_number" min="0" max="9">
+            </div>
+            <div>
+                <fieldset>
+                    <legend>Your sex</legend>
+                    <label for="man">Man</label><input id="man" type="radio" name="sex" value="Man">
+                    <label for="female">Female</label><input id="female" type="radio" name="sex" value="Female">
+                    <label for="other">Other</label><input id="other" type="radio" name="sex" value="Other">
+                </fieldset>
+            </div>
+            <div>
+                <label for="payment">Payment:</label>
+                <select id="payment" name="payment">
+                    <option value="visa">Visa</option>
+                    <option value="mastercard">Mastercard</option>
+                </select>
+            </div>
+            <div>
+                <label for="subscribe">Subscribe:</label>
+                <input type="checkbox" id="subscribe" name="subscribe">
+            </div>
+            <div>
+                <input type="reset">
+            </div>
+            <div>
+                <input type="submit">
+            </div>
+        </form>
+    </body>
+</html>

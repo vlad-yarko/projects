@@ -1,0 +1,461 @@
+{
+    "data": {
+        "topProductsV2": {
+            "edges": [
+                {
+                    "node": {
+                        "id": 190522884,
+                        "isTop": true,
+                        "url": "/women/zhenskaya-obuv/krossovki/190522884-krosivki-adidas40-roz",
+                        "thumbnail": "https://image-thumbs.shafastatic.net/2209073755_310_430",
+                        "name": "Кросівки адідас40 роз",
+                        "price": 570.0,
+                        "oldPrice": 600.0,
+                        "statusTitle": "AVAILABLE",
+                        "discountPercent": 5,
+                        "likes": 2,
+                        "isLiked": false,
+                        "__typename": "Product",
+                        "brand": {
+                            "id": 4,
+                            "name": "Adidas",
+                            "__typename": "Brand"
+                        },
+                        "catalogSlug": "zhenskaya-obuv/krossovki",
+                        "isNew": false,
+                        "sizes": [
+                            {
+                                "id": 37,
+                                "name": "40",
+                                "__typename": "Size"
+                            }
+                        ],
+                        "saleLabel": {
+                            "status": "SALE_NONE",
+                            "date": "2025-08-19",
+                            "price": "0",
+                            "__typename": "SaleLabel"
+                        },
+                        "freeDeliveryServices": null,
+                        "isUkrainian": false,
+                        "ownerHasRecentActivity": true,
+                        "tags": [],
+                        "rating": null,
+                        "ratingAmount": null,
+                        "seller": {
+                            "id": 9323165,
+                            "isTopSeller": true,
+                            "__typename": "User"
+                        },
+                        "isViewed": true,
+                        "createdAt": "2025-08-15T08:56:52.407760+00:00",
+                        "sellingCondition": "SALE"
+                    },
+                    "__typename": "FeedEdge"
+                },
+                {
+                    "node": {
+                        "id": 174028599,
+                        "isTop": true,
+                        "url": "/women/zhenskaya-obuv/krossovki/174028599-shkiryani-krosivki-emmelie-delage",
+                        "thumbnail": "https://image-thumbs.shafastatic.net/2204355833_310_430",
+                        "name": "Кроссовки на осень emmelie delage",
+                        "price": 900.0,
+                        "oldPrice": 1100.0,
+                        "statusTitle": "AVAILABLE",
+                        "discountPercent": 19,
+                        "likes": 4,
+                        "isLiked": false,
+                        "__typename": "Product",
+                        "brand": null,
+                        "catalogSlug": "zhenskaya-obuv/krossovki",
+                        "isNew": false,
+                        "sizes": [
+                            {
+                                "id": 34,
+                                "name": "37",
+                                "__typename": "Size"
+                            }
+                        ],
+                        "saleLabel": {
+                            "status": "SALE_NONE",
+                            "date": "2025-08-19",
+                            "price": "0",
+                            "__typename": "SaleLabel"
+                        },
+                        "freeDeliveryServices": null,
+                        "isUkrainian": false,
+                        "ownerHasRecentActivity": true,
+                        "tags": [
+                            "PROMOTE_FOR_GOOGLE"
+                        ],
+                        "rating": null,
+                        "ratingAmount": null,
+                        "seller": {
+                            "id": 500976,
+                            "isTopSeller": false,
+                            "__typename": "User"
+                        },
+                        "isViewed": true,
+                        "createdAt": "2024-09-23T12:29:06.455514+00:00",
+                        "sellingCondition": "SALE"
+                    },
+                    "__typename": "FeedEdge"
+                },
+                {
+                    "node": {
+                        "id": 190314709,
+                        "isTop": true,
+                        "url": "/women/zhenskaya-obuv/krossovki/190314709-krosivki-nike-air-max-90-zamshevi-bezhevogo-koloru-v-garnomu-stani",
+                        "thumbnail": "https://image-thumbs.shafastatic.net/2207834766_310_430",
+                        "name": "Кросівки nike air max 90 замшеві, бежевого кольору в гарному стані",
+                        "price": 1400.0,
+                        "oldPrice": 1500.0,
+                        "statusTitle": "AVAILABLE",
+                        "discountPercent": 7,
+                        "likes": 4,
+                        "isLiked": false,
+                        "__typename": "Product",
+                        "brand": {
+                            "id": 104,
+                            "name": "Nike",
+                            "__typename": "Brand"
+                        },
+                        "catalogSlug": "zhenskaya-obuv/krossovki",
+                        "isNew": true,
+                        "sizes": [
+                            {
+                                "id": 35,
+                                "name": "38",
+                                "__typename": "Size"
+                            }
+                        ],
+                        "saleLabel": {
+                            "status": "SALE_NONE",
+                            "date": "2025-08-19",
+                            "price": "0",
+                            "__typename": "SaleLabel"
+                        },
+                        "freeDeliveryServices": null,
+                        "isUkrainian": false,
+                        "ownerHasRecentActivity": true,
+                        "tags": [],
+                        "rating": null,
+                        "ratingAmount": null,
+                        "seller": {
+                            "id": 9931829,
+                            "isTopSeller": false,
+                            "__typename": "User"
+                        },
+                        "isViewed": true,
+                        "createdAt": "2025-08-09T13:37:09.672258+00:00",
+                        "sellingCondition": "SALE"
+                    },
+                    "__typename": "FeedEdge"
+                },
+                {
+                    "node": {
+                        "id": 190589026,
+                        "isTop": true,
+                        "url": "/women/zhenskaya-obuv/krossovki/190589026-krosivki-lacoste-odessa-123-1-sfa-what",
+                        "thumbnail": "https://image-thumbs.shafastatic.net/2209489629_310_430",
+                        "name": "Кросівки lacoste odessa 123 1 sfa what",
+                        "price": 2490.0,
+                        "oldPrice": 3000.0,
+                        "statusTitle": "AVAILABLE",
+                        "discountPercent": 17,
+                        "likes": 1,
+                        "isLiked": false,
+                        "__typename": "Product",
+                        "brand": {
+                            "id": 84,
+                            "name": "Lacoste",
+                            "__typename": "Brand"
+                        },
+                        "catalogSlug": "zhenskaya-obuv/krossovki",
+                        "isNew": false,
+                        "sizes": [
+                            {
+                                "id": 32,
+                                "name": "35",
+                                "__typename": "Size"
+                            },
+                            {
+                                "id": 228,
+                                "name": "35.5",
+                                "__typename": "Size"
+                            }
+                        ],
+                        "saleLabel": {
+                            "status": "SALE_NONE",
+                            "date": "2025-08-19",
+                            "price": "0",
+                            "__typename": "SaleLabel"
+                        },
+                        "freeDeliveryServices": null,
+                        "isUkrainian": false,
+                        "ownerHasRecentActivity": true,
+                        "tags": [],
+                        "rating": null,
+                        "ratingAmount": null,
+                        "seller": {
+                            "id": 5256623,
+                            "isTopSeller": false,
+                            "__typename": "User"
+                        },
+                        "isViewed": true,
+                        "createdAt": "2025-08-17T13:04:03.679898+00:00",
+                        "sellingCondition": "SALE"
+                    },
+                    "__typename": "FeedEdge"
+                },
+                {
+                    "node": {
+                        "id": 190340207,
+                        "isTop": true,
+                        "url": "/men/obuv/krossovki/190340207-originalni-krosivki-air-jordan-mid",
+                        "thumbnail": "https://image-thumbs.shafastatic.net/2208001041_310_430",
+                        "name": "Оригинальные кроссовки air jordan mid",
+                        "price": 800.0,
+                        "oldPrice": 900.0,
+                        "statusTitle": "AVAILABLE",
+                        "discountPercent": 12,
+                        "likes": 3,
+                        "isLiked": false,
+                        "__typename": "Product",
+                        "brand": {
+                            "id": 7514,
+                            "name": "Jordan",
+                            "__typename": "Brand"
+                        },
+                        "catalogSlug": "obuv/krossovki",
+                        "isNew": false,
+                        "sizes": [
+                            {
+                                "id": 176,
+                                "name": "41",
+                                "__typename": "Size"
+                            }
+                        ],
+                        "saleLabel": {
+                            "status": "SALE_NONE",
+                            "date": "2025-08-19",
+                            "price": "0",
+                            "__typename": "SaleLabel"
+                        },
+                        "freeDeliveryServices": null,
+                        "isUkrainian": false,
+                        "ownerHasRecentActivity": true,
+                        "tags": [],
+                        "rating": null,
+                        "ratingAmount": null,
+                        "seller": {
+                            "id": 5254677,
+                            "isTopSeller": true,
+                            "__typename": "User"
+                        },
+                        "isViewed": true,
+                        "createdAt": "2025-08-10T12:36:40.409256+00:00",
+                        "sellingCondition": "SALE"
+                    },
+                    "__typename": "FeedEdge"
+                },
+                {
+                    "node": {
+                        "id": 190614605,
+                        "isTop": true,
+                        "url": "/kids/dlya-devochek/krossovki-i-kedy/190614605-dityachi-krosivki-dlya-divchinki",
+                        "thumbnail": "https://image-thumbs.shafastatic.net/2209653372_310_430",
+                        "name": "Детские кроссовки для девочки",
+                        "price": 880.0,
+                        "oldPrice": null,
+                        "statusTitle": "AVAILABLE",
+                        "discountPercent": null,
+                        "likes": 2,
+                        "isLiked": false,
+                        "__typename": "Product",
+                        "brand": null,
+                        "catalogSlug": "dlya-devochek/krossovki-i-kedy",
+                        "isNew": true,
+                        "sizes": [
+                            {
+                                "id": 98,
+                                "name": "32",
+                                "__typename": "Size"
+                            },
+                            {
+                                "id": 99,
+                                "name": "33",
+                                "__typename": "Size"
+                            },
+                            {
+                                "id": 100,
+                                "name": "34",
+                                "__typename": "Size"
+                            },
+                            {
+                                "id": 101,
+                                "name": "35",
+                                "__typename": "Size"
+                            },
+                            {
+                                "id": 102,
+                                "name": "36",
+                                "__typename": "Size"
+                            },
+                            {
+                                "id": 623,
+                                "name": "37",
+                                "__typename": "Size"
+                            }
+                        ],
+                        "saleLabel": {
+                            "status": "SALE_NONE",
+                            "date": "2025-08-19",
+                            "price": "0",
+                            "__typename": "SaleLabel"
+                        },
+                        "freeDeliveryServices": null,
+                        "isUkrainian": false,
+                        "ownerHasRecentActivity": true,
+                        "tags": [],
+                        "rating": null,
+                        "ratingAmount": null,
+                        "seller": {
+                            "id": 1912760,
+                            "isTopSeller": false,
+                            "__typename": "User"
+                        },
+                        "isViewed": true,
+                        "createdAt": "2025-08-18T10:33:05.292993+00:00",
+                        "sellingCondition": "SALE"
+                    },
+                    "__typename": "FeedEdge"
+                },
+                {
+                    "node": {
+                        "id": 186481804,
+                        "isTop": true,
+                        "url": "/men/obuv/krossovki/186481804-krosivki-new-balance",
+                        "thumbnail": "https://image-thumbs.shafastatic.net/2208674592_310_430",
+                        "name": "Кроссовки nike",
+                        "price": 999.0,
+                        "oldPrice": null,
+                        "statusTitle": "AVAILABLE",
+                        "discountPercent": null,
+                        "likes": 59,
+                        "isLiked": false,
+                        "__typename": "Product",
+                        "brand": {
+                            "id": 104,
+                            "name": "Nike",
+                            "__typename": "Brand"
+                        },
+                        "catalogSlug": "obuv/krossovki",
+                        "isNew": true,
+                        "sizes": [
+                            {
+                                "id": 175,
+                                "name": "40",
+                                "__typename": "Size"
+                            },
+                            {
+                                "id": 176,
+                                "name": "41",
+                                "__typename": "Size"
+                            },
+                            {
+                                "id": 178,
+                                "name": "43",
+                                "__typename": "Size"
+                            }
+                        ],
+                        "saleLabel": {
+                            "status": "SALE_NONE",
+                            "date": "2025-08-19",
+                            "price": "0",
+                            "__typename": "SaleLabel"
+                        },
+                        "freeDeliveryServices": null,
+                        "isUkrainian": false,
+                        "ownerHasRecentActivity": true,
+                        "tags": [],
+                        "rating": 5.0,
+                        "ratingAmount": 1,
+                        "seller": {
+                            "id": 6997598,
+                            "isTopSeller": false,
+                            "__typename": "User"
+                        },
+                        "isViewed": true,
+                        "createdAt": "2025-05-10T03:39:48.143661+00:00",
+                        "sellingCondition": "SALE"
+                    },
+                    "__typename": "FeedEdge"
+                },
+                {
+                    "node": {
+                        "id": 190556851,
+                        "isTop": true,
+                        "url": "/women/zhenskaya-obuv/krossovki/190556851-krosivki-golden-goose-u-rozmiri-39-ale-ydut-na-395-40r",
+                        "thumbnail": "https://image-thumbs.shafastatic.net/2209293068_310_430",
+                        "name": "Кроссовки golden goose в размере 39, но идут на 39,5-40р",
+                        "price": 23000.0,
+                        "oldPrice": null,
+                        "statusTitle": "AVAILABLE",
+                        "discountPercent": null,
+                        "likes": 0,
+                        "isLiked": false,
+                        "__typename": "Product",
+                        "brand": {
+                            "id": 45577,
+                            "name": "Golden goose",
+                            "__typename": "Brand"
+                        },
+                        "catalogSlug": "zhenskaya-obuv/krossovki",
+                        "isNew": true,
+                        "sizes": [
+                            {
+                                "id": 231,
+                                "name": "39.5",
+                                "__typename": "Size"
+                            },
+                            {
+                                "id": 36,
+                                "name": "39",
+                                "__typename": "Size"
+                            }
+                        ],
+                        "saleLabel": {
+                            "status": "SALE_NONE",
+                            "date": "2025-08-19",
+                            "price": "0",
+                            "__typename": "SaleLabel"
+                        },
+                        "freeDeliveryServices": null,
+                        "isUkrainian": false,
+                        "ownerHasRecentActivity": true,
+                        "tags": [],
+                        "rating": null,
+                        "ratingAmount": null,
+                        "seller": {
+                            "id": 2530926,
+                            "isTopSeller": false,
+                            "__typename": "User"
+                        },
+                        "isViewed": true,
+                        "createdAt": "2025-08-16T11:24:01.122223+00:00",
+                        "sellingCondition": "SALE"
+                    },
+                    "__typename": "FeedEdge"
+                }
+            ],
+            "pageInfo": {
+                "endCursor": "YXJyYXljb25uZWN0aW9uOjE5MDU1Njg1MToxNTk=",
+                "hasNextPage": true,
+                "__typename": "PageInfo"
+            },
+            "__typename": "FeedConnection"
+        }
+    }
+}

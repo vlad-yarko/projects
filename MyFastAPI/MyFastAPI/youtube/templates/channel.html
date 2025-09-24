@@ -1,0 +1,11 @@
+{% extends 'layout.html' %}
+{% block title %}
+Channel
+{% endblock title %}
+{% block content %}
+<div class="container text-center">
+    <h2>Title: <span><a href="{{ channel['url'] }}">{{ channel['name'] }}</a></span></h2>
+    <h2>Subscribers: {{ channel['subscribers'] }}</h2>
+    <h2>Description: {{ channel['description'] }}</h2>
+</div>
+{% endblock content %}

@@ -1,0 +1,1 @@
+print(*map(lambda num: 255 - int(num), input().split()))

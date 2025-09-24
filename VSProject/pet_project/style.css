@@ -1,0 +1,63 @@
+.buttons-main {
+    display: block;
+    margin: auto;
+    margin-bottom: 0.8em;
+    width: 21%;
+}
+
+.image-main {
+    border-radius: 50%
+}
+
+.a_without_line {
+    text-decoration: none;
+}
+
+.h1-margin {
+    /* margin-top: 1em; */
+    margin-bottom: 0.7em;
+}
+
+.p-margin {
+    margin-top: 0em;
+    margin-bottom: 1.2em;
+}
+
+.photo-border {
+    border: 2px solid aquamarine;
+    background-color: aliceblue;
+}
+
+.border-color-photo {
+    border: 2px solid blue
+}
+
+.flash.success {
+    background-color: green
+}
+
+.flash.error {
+    background-color: red
+}
+
+
+.margin_down_low {
+    margin-bottom: 1em;
+}
+
+.margin_image {
+    margin-top: 1.2em;
+    margin-bottom: 0.6em;
+    border-radius: 10%;
+}
+
+
+.buttons-index {
+    width: 50%;
+    size: 50%;
+}
+
+.body.dark {
+    background-color: black;
+    color: white
+}

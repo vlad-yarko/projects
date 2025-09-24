@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Vasya{% endblock %}
+
+{% load static %}
+{% block style %}
+
+{% endblock style %}
+
+{% block content %}
+
+<div class="form">
+    <form method="POST" action="">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <input type="submit" value="Submit vasya"/>
+    </form>
+</div>
+
+{% endblock content %}
+

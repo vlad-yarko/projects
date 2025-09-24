@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <form action="{{ url_for('event_register_hand') }}" method="POST">
+        <label for='name'>First name:</label><input id="name" placeholder="your name" type="text" required name="name">
+        <label for="date">Date</label>
+        <select id="date" name="date">
+            <option value="10:00">10:00</option>
+            <option value="15:00">15:00</option>
+            <option value="20:00">20:00</option>
+            <option value="3:33">3:33</option>
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+{% endblock content %}

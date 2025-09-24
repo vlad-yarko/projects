@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Auth{% endblock %}
+{% load static %}
+{% block style %}
+<link rel="stylesheet" href="{% static 'myauth/auth.css' %}"/>
+{% endblock style %}
+
+{% block content %}
+
+{% if page == 'login' %}
+<div>
+    <form method="POST", action="">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        {% comment %} <label>Username:</label>
+        <input type="text" name="username" placeholder="Enter username"/>
+
+        <label>Password:</label>
+        <input type="password" name="password" placeholder"Enter password"></input> {% endcomment %}
+
+        <input type="submit" value="Login"/>
+    </form>
+
+    <p>Haven't signed up yet? </p>
+    <a href="{% url 'my_register' %}">Sign up</a>
+</div>
+
+{% else %}
+
+<div>
+    <form method="POST", action="">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <input type="submit" value="Register"/>
+    </form>
+
+    <p>Already signed up? </p>
+    <a href="{% url 'my_login' %}">Log in</a>
+</div>
+
+{% endif %}
+
+{% endblock content %}
+

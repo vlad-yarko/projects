@@ -1,0 +1,1 @@
+print(all(i.isdigit() and 0 <= int(i) <= 255 for i in input().split('.')))

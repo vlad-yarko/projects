@@ -1,0 +1,1 @@
+print(all([x**2 + y**2 + z**2 <= 2**2 for x, y, z in zip(map(float, input().split()), map(float, input().split()), map(float, input().split()))]))

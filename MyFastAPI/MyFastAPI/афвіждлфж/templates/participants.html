@@ -1,0 +1,6 @@
+{% extends 'layout.html' %}
+{% block content %}
+    {% for participant in participants %}
+        <h1>{{ participant.name }} - {{ participant.date }}</h1>
+    {% endfor %}
+{% endblock content %}

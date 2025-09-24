@@ -1,0 +1,39 @@
+.margin_down_low {
+    margin-bottom: 0.6em;
+}
+
+.image_navbar {
+    border-radius: 10%;
+    width: 5%;
+}
+
+button {
+    width: 40%;
+}
+
+input {
+    width: 40%;
+}
+
+.margin_up_low {
+    margin-top: 0.8em;
+}
+
+.margin_up_high {
+    margin-top: 15em
+}
+
+.forms {
+    width: 35%;
+}
+
+.margin_up_high {
+    margin-top: 1.5em;
+}
+
+.flash.error {
+    background-color: red;
+}
+.flash.success {
+    background-color: green;
+}

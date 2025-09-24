@@ -1,0 +1,4 @@
+from Baraban import calculate_points
+
+u_results = ["3:1", "2:2", "0:1", "4:0", "1:1", "2:3", "0:0", "3:3", "1:0", "0:4"]
+print(calculate_points(u_results))

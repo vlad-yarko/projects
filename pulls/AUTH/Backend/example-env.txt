@@ -1,0 +1,1 @@
+DB=postgresql+asyncpg://{Your username}:{Your password}@{Your host}:{Your port}/restaurant

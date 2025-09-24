@@ -1,0 +1,6 @@
+{% extends 'layout.html' %}
+{% block content %}
+    {% for place in places %}
+    <h1>{{ place.name }}</h1>
+    {% endfor %}
+{% endblock content %}

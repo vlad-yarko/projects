@@ -1,0 +1,11 @@
+{% extends 'layout.html' %}
+{% block content %}
+    <div class="container text-center">
+        <img src="{{ url_for('static', filename='images/photo_2024-12-29_18-30-48.jpg') }}" alt="My photo" width="20%" class="image-main">
+        <h1 class="fw-light h1-margin">Good dog</h1>
+        <p style="margin-bottom: 0em" class="text-primary">Hello! I am dog, and I created this site</p>
+        <p class="p-margin text-primary">This site is about my photos</p>
+        <a class= "a_without_line" href="/childhoodphotos"><button class="buttons-main btn btn-outline-primary">Child photos</button></a>
+        <a class= "a_without_line" href="/current_photos"><button class="buttons-main btn btn-outline-success">Current photos</button></a>
+    </div>
+{% endblock content %}

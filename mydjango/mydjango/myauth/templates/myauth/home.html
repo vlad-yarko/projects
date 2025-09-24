@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+{% load static %}
+{% block style %}
+<link rel="stylesheet" href="{% static 'myauth/home.css' %}"/>
+{% endblock style %}
+
+{% block content %}
+<div>
+    <h1>Home</h1>
+    <a href={% url 'my_login'%}>Login</a>
+</div>
+{% endblock content %}

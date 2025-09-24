@@ -1,0 +1,29 @@
+from flask import render_template, session, Blueprint
+from databases.requests import orm_pizza_menu, orm_beverages_menu
+
+restaurant = Blueprint('restaurant', __name__, template_folder='templates', static_folder='static')
+
+
+@restaurant.route('/')
+async def home():
+    usr = session.get('usr', "")
+    return render_template('index.html', user=usr)
+
+
+@restaurant.route('/menu/pizza')
+async def pizza_menu():
+    piz_menu = await orm_pizza_menu()
+    return render_template('universal_menu.html', menu=piz_menu, title='Pizza', food_title='Pizza', bg='warning')
+
+
+@restaurant.route('/menu/beverages')
+async def beverages_menu():
+    bev_menu = await orm_beverages_menu()
+    return render_template('universal_menu.html', menu=bev_menu, title='Beverages', food_title='Beverages', bg='info')
+
+
+@restaurant.route('/menu')
+async def all_menu():
+    bev_menu = await orm_beverages_menu()
+    piz_menu = await orm_pizza_menu()
+    return render_template('all_menu.html', menu_bev=bev_menu, title='Menu', menu_piz=piz_menu)

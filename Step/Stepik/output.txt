@@ -1,0 +1,17 @@
+print(*lst3, sep="\n") 
+ 
+         lst3.append(element)
+     if flag:
+ 
+             break
+             flag = False
+         else:
+             pass
+         if element2.lower() in element.lower():
+     for element2 in lst2:
+     flag = True
+ for element in lst:
+ lst3 = []
+ lst2 = [input() for j in range(int(input()))]
+ lst = [input() for i in range(int(input()))]
+

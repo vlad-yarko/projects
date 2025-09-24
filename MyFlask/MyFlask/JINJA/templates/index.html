@@ -1,0 +1,13 @@
+{% include 'header.html' %}
+{% from 'header.html' import my_sum %}
+<ul>
+    {% for i in numbers -%}
+    {% if i % 2 == 0 %}
+    <li>{{ i }}</li>
+    {% else %}
+    <li>No - {{ i }}</li>
+    {% endif %}
+    {% endfor %}
+</ul>
+<p>{{ my_sum(for_sum) }}</p>
+{% include 'footer.html' %}

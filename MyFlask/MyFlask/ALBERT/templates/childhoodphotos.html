@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 text-center">
+        <div class="col photo-border">
+            <img src="{{ url_for('static', filename='images/photo_2024-12-29_18-30-50.jpg') }}" alt="My photo" width="70%" class="border-color-photo">
+            <h2 class="fw-light">YEP</h2>
+        </div>
+        <div class="col photo-border">
+            <img src="{{ url_for('static', filename='images/photo_2024-12-29_18-30-51.jpg') }}" alt="My photo" width="100%" class="border-color-photo">
+            <h2 class="fw-light">YEP</h2>
+        </div>
+        <div class="col photo-border">
+            <img src="{{ url_for('static', filename='images/photo_2024-12-29_18-30-53.jpg') }}" alt="My photo" width="90%" class="border-color-photo">
+            <h2 class="fw-light">YEP</h2>
+        </div>
+    </div>
+</div>
+{% endblock content %}

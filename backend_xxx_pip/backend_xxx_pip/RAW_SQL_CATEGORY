@@ -1,0 +1,10 @@
+INSERT INTO categories (name) VALUES
+('other')
+('pants'),
+('coats'),
+('sweaters'),
+('shoes'),
+('summer clothes'),
+('underwear cloths'),
+('bags'),
+('hats');

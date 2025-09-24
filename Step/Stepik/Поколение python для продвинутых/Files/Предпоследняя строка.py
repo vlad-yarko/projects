@@ -1,0 +1,5 @@
+name_of_file = input()
+file = open(name_of_file, 'r', encoding='utf-8')
+all_strings = file.readlines()
+print(all_strings[-2].rstrip())
+file.close()

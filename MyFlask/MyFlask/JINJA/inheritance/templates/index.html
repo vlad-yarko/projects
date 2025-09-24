@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+{{ super() }}
+<ul>
+    {% for i in numbers -%}
+    {% if i % 2 == 0 %}
+    <li>{{ i }}</li>
+    {% else %}
+    <li>No - {{ i }}</li>
+    {% endif %}
+    {% endfor %}
+</ul>
+{% endblock content %}

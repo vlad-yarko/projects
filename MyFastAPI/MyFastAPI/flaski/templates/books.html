@@ -1,0 +1,6 @@
+{% extends 'layout.html' %}
+{% block content %}
+    {% for book in books %}
+    <h1>{{ books[book] }}</h1>
+    {% endfor %}
+{% endblock content %}
